@@ -428,23 +428,6 @@ document.querySelectorAll('[data-google-signin]').forEach((button) => {
   });
 });
 
-fetch('/auth/google/config')
-  .then(async (response) => {
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Unable to load Google sign-in settings.');
-    document.querySelectorAll('[data-google-signin-status]').forEach((status) => {
-      status.textContent = 'Google sign-in is visible, but the site owner still needs to configure Google OAuth.';
-      status.classList.toggle('hidden', data.enabled);
-    });
-  })
-  .catch((error) => {
-    console.error('Could not load Google sign-in settings:', error);
-    document.querySelectorAll('[data-google-signin-status]').forEach((status) => {
-      status.textContent = 'Google sign-in settings could not be checked. Try again later.';
-      status.classList.remove('hidden');
-    });
-  });
-
 const authNotice = new URLSearchParams(window.location.search).get('authNotice');
 if (authNotice) {
   const messages = {
@@ -454,10 +437,8 @@ if (authNotice) {
     googleTwoStep: 'This account has email two-step verification enabled. Sign in with email and password to receive your verification code.'
   };
   if (messages[authNotice]) {
-    const notice = document.getElementById('auth-notice');
-    notice.textContent = messages[authNotice];
-    notice.classList.remove('hidden');
-    window.setTimeout(() => notice.classList.add('hidden'), 6000);
+    document.getElementById('error-text').textContent = messages[authNotice];
+    document.getElementById('error-msg').classList.remove('hidden');
   }
   window.history.replaceState({}, document.title, window.location.pathname);
 }

@@ -534,11 +534,16 @@ body.dashboard-open {
   font-weight: 700;
 }
 
-.google-signin-status {
-  margin-top: 8px;
-  color: #a0aec0 !important;
+.error-message {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border: 1px solid #e57373;
+  border-radius: 8px;
+  background: rgba(120, 25, 35, 0.3);
+  color: #ffd7d7;
   font-family: Arial, sans-serif;
-  font-size: 12px !important;
+  font-size: 13px;
+  text-align: center;
 }
 
 .security-action {
@@ -563,20 +568,6 @@ body.dashboard-open {
   margin-bottom: 8px;
   color: #ccc;
   font-size: 14px;
-}
-
-.auth-notice {
-  position: fixed;
-  z-index: 30;
-  right: 16px;
-  bottom: 16px;
-  max-width: min(420px, calc(100% - 32px));
-  padding: 14px 18px;
-  border: 1px solid #4facfe;
-  border-radius: 10px;
-  background: #0d1b3e;
-  color: white;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 body[data-theme="light"] {
@@ -610,8 +601,7 @@ body[data-theme="light"] .account-settings summary {
 }
 
 body[data-theme="light"] .dashboard-card,
-body[data-theme="light"] .dashboard-menu,
-body[data-theme="light"] .auth-notice {
+body[data-theme="light"] .dashboard-menu {
   background: #eef4fc;
   color: #202636;
 }
@@ -655,8 +645,7 @@ body[data-theme="dark"] {
 }
 
 body[data-theme="dark"] .container,
-body[data-theme="dark"] .dashboard-menu,
-body[data-theme="dark"] .auth-notice {
+body[data-theme="dark"] .dashboard-menu {
   background-color: #080b14;
 }
 

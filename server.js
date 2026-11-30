@@ -16,9 +16,9 @@ const APP_NAME = process.env.APP_NAME || 'Risen Logins';
 const DATABASE_URL = process.env.DATABASE_URL;
 const DATABASE_NAME = process.env.DATABASE_NAME;
 const JWT_SECRET = process.env.JWT_SECRET;
-const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
-const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
-const GOOGLE_REDIRECT_URI = process.env.GOOGLE_REDIRECT_URI;
+const GOOGLE_CLIENT_ID = (process.env.GOOGLE_CLIENT_ID || '').trim();
+const GOOGLE_CLIENT_SECRET = (process.env.GOOGLE_CLIENT_SECRET || '').trim();
+const GOOGLE_REDIRECT_URI = (process.env.GOOGLE_REDIRECT_URI || '').trim();
 const googleSignInEnabled = Boolean(
     GOOGLE_CLIENT_ID && GOOGLE_CLIENT_SECRET && GOOGLE_REDIRECT_URI &&
     !GOOGLE_CLIENT_ID.startsWith('your-') &&
@@ -566,8 +566,8 @@ app.get('/auth/google/callback', async (req, res) => {
 
         setAuthCookie(res, user);
         return res.redirect('/');
-    } catch (error) {
-        if (error.code !== 11000) console.error('Google sign-in failed:', error);
+    } catch (err) {
+        console.error('Google sign-in callback failed:', err?.response?.data || err?.message || err);
         return res.redirect('/?authNotice=googleFailed');
     }
 });

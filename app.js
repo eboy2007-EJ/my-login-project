@@ -12,6 +12,10 @@ let currentAccountEmail = '';
 let loginChallengeEmail = '';
 const themeToggle = document.getElementById('theme-toggle');
 const themeOptions = document.getElementById('theme-options');
+const sideMenu = document.getElementById('side-menu');
+const sideMenuBackdrop = document.getElementById('side-menu-backdrop');
+const sideMenuToggle = document.getElementById('dashboard-menu-toggle');
+const sideMenuClose = document.getElementById('side-menu-close');
 const darkModeToggle = document.getElementById('preference-dark-mode');
 const emailNotificationsToggle = document.getElementById('preference-email-notifications');
 const twoFactorPreviewToggle = document.getElementById('preference-two-factor-preview');
@@ -44,6 +48,18 @@ function closeThemeOptions() {
   themeOptions.classList.add('hidden');
   themeToggle.setAttribute('aria-expanded', 'false');
   themeToggle.querySelector('span').textContent = '+';
+}
+
+function setSideMenuOpen(isOpen) {
+  sideMenu.classList.toggle('is-open', isOpen);
+  sideMenuBackdrop.classList.toggle('is-open', isOpen);
+  sideMenu.setAttribute('aria-hidden', String(!isOpen));
+  sideMenuBackdrop.setAttribute('aria-hidden', String(!isOpen));
+  sideMenu.inert = !isOpen;
+  sideMenuToggle.setAttribute('aria-expanded', String(isOpen));
+  sideMenuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  document.body.classList.toggle('side-menu-open', isOpen);
+  if (!isOpen) closeThemeOptions();
 }
 
 setTheme('custom');
@@ -109,28 +125,33 @@ function showDashboard(email, twoStepEnabled, hasPassword, emailNotificationsEna
   activateDashboardPanel('home-panel');
 }
 
-function activateDashboardPanel(panelId) {
-  document.querySelectorAll('.dashboard-tabs .dashboard-tab').forEach((tab) => {
+function activateDashboardPanel(panelId, restoreMenuFocus = false) {
+  document.querySelectorAll('.side-menu-link').forEach((tab) => {
     const isActive = tab.dataset.panel === panelId;
     tab.classList.toggle('active', isActive);
     tab.setAttribute('aria-selected', String(isActive));
   });
-  document.getElementById('privacy-tab').setAttribute('aria-pressed', String(panelId === 'privacy-panel'));
   document.querySelectorAll('.dashboard-panel').forEach((panel) => {
     panel.classList.toggle('hidden', panel.id !== panelId);
   });
-  const menuToggle = document.getElementById('dashboard-menu-toggle');
-  menuToggle.setAttribute('aria-expanded', 'false');
-  menuToggle.setAttribute('aria-label', 'Open navigation menu');
-  closeThemeOptions();
+  setSideMenuOpen(false);
+  if (restoreMenuFocus) sideMenuToggle.focus();
 }
 
 document.getElementById('dashboard-menu-toggle').addEventListener('click', (event) => {
-  const button = event.currentTarget;
-  const isExpanded = button.getAttribute('aria-expanded') === 'true';
-  button.setAttribute('aria-expanded', String(!isExpanded));
-  button.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
-  if (isExpanded) closeThemeOptions();
+  const isExpanded = event.currentTarget.getAttribute('aria-expanded') === 'true';
+  setSideMenuOpen(!isExpanded);
+  if (!isExpanded) sideMenuClose.focus();
+});
+
+sideMenuClose.addEventListener('click', () => {
+  setSideMenuOpen(false);
+  sideMenuToggle.focus();
+});
+
+sideMenuBackdrop.addEventListener('click', () => {
+  setSideMenuOpen(false);
+  sideMenuToggle.focus();
 });
 
 themeToggle.addEventListener('click', () => {
@@ -142,10 +163,9 @@ themeToggle.addEventListener('click', () => {
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  const menuToggle = document.getElementById('dashboard-menu-toggle');
-  if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
-  menuToggle.click();
-  menuToggle.focus();
+  if (!sideMenu.classList.contains('is-open')) return;
+  setSideMenuOpen(false);
+  sideMenuToggle.focus();
 });
 
 document.querySelectorAll('[data-theme-choice]').forEach((button) => {
@@ -186,7 +206,7 @@ emailNotificationsToggle.addEventListener('change', async () => {
 dashboardBox.addEventListener('click', (event) => {
   const tab = event.target.closest('[data-panel]');
   if (tab) {
-    activateDashboardPanel(tab.dataset.panel);
+    activateDashboardPanel(tab.dataset.panel, Boolean(tab.closest('#side-menu')));
     if (tab.dataset.details) {
       const details = Array.from(document.querySelectorAll(`#${tab.dataset.panel} details`))
         .find((item) => item.querySelector('summary').textContent.trim() === tab.dataset.details);

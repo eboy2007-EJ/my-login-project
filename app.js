@@ -119,7 +119,6 @@ function activateDashboardPanel(panelId) {
   document.querySelectorAll('.dashboard-panel').forEach((panel) => {
     panel.classList.toggle('hidden', panel.id !== panelId);
   });
-  document.getElementById('dashboard-menu').classList.add('hidden');
   const menuToggle = document.getElementById('dashboard-menu-toggle');
   menuToggle.setAttribute('aria-expanded', 'false');
   menuToggle.setAttribute('aria-label', 'Open navigation menu');
@@ -128,11 +127,9 @@ function activateDashboardPanel(panelId) {
 
 document.getElementById('dashboard-menu-toggle').addEventListener('click', (event) => {
   const button = event.currentTarget;
-  const menu = document.getElementById('dashboard-menu');
   const isExpanded = button.getAttribute('aria-expanded') === 'true';
   button.setAttribute('aria-expanded', String(!isExpanded));
   button.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
-  menu.classList.toggle('hidden', isExpanded);
   if (isExpanded) closeThemeOptions();
 });
 

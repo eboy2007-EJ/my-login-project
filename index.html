@@ -158,20 +158,69 @@
           </div>
         </header>
         <section class="dashboard-panel" id="home-panel" role="tabpanel" aria-labelledby="home-tab">
-          <div class="dashboard-grid">
+          <div class="home-stats" aria-label="Account overview">
+            <article class="home-stat-card">
+              <span class="home-stat-icon" aria-hidden="true">✅</span>
+              <div>
+                <span class="home-stat-label">Account Status</span>
+                <span class="home-stat-value"><span class="status-indicator" aria-hidden="true"></span>Active</span>
+              </div>
+            </article>
+            <article class="home-stat-card">
+              <span class="home-stat-icon" aria-hidden="true">🛡️</span>
+              <div>
+                <span class="home-stat-label">Security Score</span>
+                <span class="home-stat-value">Strong</span>
+              </div>
+            </article>
+            <article class="home-stat-card">
+              <span class="home-stat-icon" aria-hidden="true">🕘</span>
+              <div>
+                <span class="home-stat-label">Last Login</span>
+                <span class="home-stat-value">Just now</span>
+              </div>
+            </article>
+          </div>
+          <div class="dashboard-grid home-info-grid">
             <article class="dashboard-card">
-              <button class="dashboard-card-label dashboard-link" type="button" data-panel="info-panel" data-details="Account details">ACCOUNT ACCESS</button>
+              <button class="dashboard-card-label dashboard-link" type="button" data-panel="info-panel" data-details="Account details"><span aria-hidden="true">🔒</span> ACCOUNT ACCESS</button>
               <p>Your account is set up for email and password sign-in.</p>
             </article>
             <article class="dashboard-card">
-              <button class="dashboard-card-label dashboard-link" type="button" data-panel="info-panel" data-details="Password and security">PASSWORD AND SECURITY</button>
+              <button class="dashboard-card-label dashboard-link" type="button" data-panel="info-panel" data-details="Password and security"><span aria-hidden="true">🛡️</span> PASSWORD AND SECURITY</button>
               <p>Recovery codes expire after <strong class="highlight">10 minutes</strong> and allow up to <strong class="highlight">5 attempts</strong>.</p>
             </article>
             <article class="dashboard-card dashboard-card-action">
-              <button class="dashboard-card-label dashboard-link" type="button" data-panel="info-panel" data-details="Account details">ACCOUNT INFORMATION</button>
+              <button class="dashboard-card-label dashboard-link" type="button" data-panel="info-panel" data-details="Account details"><span aria-hidden="true">👤</span> ACCOUNT INFORMATION</button>
               <p>See your registered email and learn how password recovery works.</p>
             </article>
           </div>
+          <section class="home-section" aria-labelledby="home-activity-title">
+            <h3 class="home-section-title" id="home-activity-title"><span aria-hidden="true">🕘</span> Recent Activity</h3>
+            <ul class="home-activity-list">
+              <li class="home-activity-item">
+                <span class="activity-icon" aria-hidden="true">🔑</span>
+                <span class="activity-copy"><strong>Signed in to your account</strong><span class="activity-time">Just now</span></span>
+              </li>
+              <li class="home-activity-item">
+                <span class="activity-icon" aria-hidden="true">🛡️</span>
+                <span class="activity-copy"><strong>Security settings loaded</strong><span class="activity-time">Just now</span></span>
+              </li>
+              <li class="home-activity-item">
+                <span class="activity-icon" aria-hidden="true">👤</span>
+                <span class="activity-copy"><strong>Account profile loaded</strong><span class="activity-time">Just now</span></span>
+              </li>
+            </ul>
+          </section>
+          <section class="home-section" aria-labelledby="home-actions-title">
+            <h3 class="home-section-title" id="home-actions-title"><span aria-hidden="true">⚡</span> Quick Actions</h3>
+            <div class="home-quick-actions">
+              <button class="quick-action-button" type="button" disabled title="Profile editing is not available yet">Edit Profile</button>
+              <button class="quick-action-button" type="button" data-dashboard-action="password-reset">Change Password</button>
+              <button class="quick-action-button" type="button" disabled title="Device management is not available yet">Manage Devices</button>
+            </div>
+            <p class="quick-actions-note">Profile editing and device management are not available in this version.</p>
+          </section>
         </section>
         <section class="dashboard-panel hidden" id="info-panel" role="tabpanel" aria-labelledby="info-tab">
           <p class="dashboard-eyebrow">YOUR ACCOUNT</p>
@@ -240,8 +289,8 @@
         <section class="dashboard-panel hidden" id="about-panel" role="tabpanel" aria-labelledby="about-tab">
           <p class="dashboard-eyebrow">ABOUT THE PROJECT</p>
           <h2>Simple, secure account access</h2>
-          <div class="dashboard-grid">
-            <article class="dashboard-card">
+          <div class="about-sections">
+            <article class="dashboard-card about-card">
               <span class="dashboard-card-label">CORE FEATURES</span>
               <ul class="dashboard-list">
                 <li><button class="dashboard-feature" type="button" data-dashboard-action="register"><strong class="highlight">Account registration</strong> with email and password</button></li>
@@ -249,6 +298,36 @@
                 <li><button class="dashboard-feature" type="button" data-dashboard-action="recovery-codes"><strong class="highlight">Email recovery codes</strong> with expiration and attempt limits</button></li>
               </ul>
             </article>
+            <article class="dashboard-card about-card">
+              <span class="dashboard-card-label">TECH STACK</span>
+              <div class="tech-stack-badges" aria-label="Technologies used">
+                <span class="tech-badge tech-node">Node.js</span>
+                <span class="tech-badge tech-mongodb">MongoDB</span>
+                <span class="tech-badge tech-express">Express</span>
+                <span class="tech-badge tech-javascript">JavaScript</span>
+              </div>
+            </article>
+            <article class="dashboard-card about-card">
+              <span class="dashboard-card-label">SYSTEM INFORMATION</span>
+              <dl class="system-info-grid">
+                <div class="system-info-item">
+                  <dt>Version</dt>
+                  <dd>1.0.0</dd>
+                </div>
+                <div class="system-info-item">
+                  <dt>Database</dt>
+                  <dd>MongoDB</dd>
+                </div>
+                <div class="system-info-item">
+                  <dt>Security</dt>
+                  <dd>bcrypt</dd>
+                </div>
+              </dl>
+            </article>
+            <aside class="dashboard-card about-support-card">
+              <span class="support-icon" aria-hidden="true">💡</span>
+              <p>Need help setting this up? Check the README file included in your download.</p>
+            </aside>
           </div>
         </section>
         <section class="dashboard-panel hidden" id="privacy-panel" role="tabpanel" aria-labelledby="privacy-tab">
@@ -256,6 +335,7 @@
           <h2>Privacy &amp; responsible use</h2>
           <p class="dashboard-intro">This project uses account information to provide sign-in and password-recovery features.</p>
           <details class="account-settings privacy-item">
+            <summary><span class="privacy-icon" aria-hidden="true">💾</span>Information stored</summary>
             <p>The app stores your <strong class="highlight">email address</strong> and a <strong class="highlight">bcrypt hash</strong> of your password. If you use Google sign-in, it also stores Google's account identifier. Temporary hashes and expiration data are stored for password-reset and email verification codes.</p>
           </details>
           <details class="account-settings privacy-item">

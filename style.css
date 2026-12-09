@@ -507,6 +507,82 @@ a:hover { text-decoration: underline; color: #e91e63; }
   margin: 12px 0 0;
 }
 
+#privacy-panel {
+  padding-top: 14px;
+}
+
+#privacy-panel,
+#privacy-panel * {
+  font-family: Inter, Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#privacy-panel h2,
+#privacy-panel h3,
+#privacy-panel .dashboard-eyebrow {
+  color: #fff !important;
+}
+
+#privacy-panel p {
+  color: #cbd5e1;
+  line-height: 1.65;
+}
+
+#privacy-panel .privacy-item {
+  margin-bottom: 12px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+#privacy-panel .privacy-item summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 16px;
+  color: #fff;
+  font-size: 15px;
+  transition: background-color 0.18s ease;
+}
+
+#privacy-panel .privacy-item summary::-webkit-details-marker {
+  display: none;
+}
+
+#privacy-panel .privacy-item summary::after {
+  margin-left: auto;
+  color: #94a3b8;
+  content: "+";
+  font-size: 20px;
+  font-weight: 400;
+}
+
+#privacy-panel .privacy-item[open] summary::after {
+  content: "\2212";
+}
+
+#privacy-panel .privacy-item summary:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+#privacy-panel .privacy-item[open] summary {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#privacy-panel .privacy-item p {
+  margin: 14px 16px 0;
+}
+
+#privacy-panel .privacy-item p:last-child {
+  padding-bottom: 16px;
+}
+
+.privacy-icon {
+  flex: 0 0 auto;
+  font-size: 17px;
+}
+
 /* Cool Scrollbar */
 .dashboard-content::-webkit-scrollbar { width: 8px; }
 .dashboard-content::-webkit-scrollbar-track { background: #0d1b3e; border-radius: 10px; }

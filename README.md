@@ -9,6 +9,7 @@ Risen Logins is a Node.js web application for teams or independent developers wh
 ## Highlights
 
 - **Branded account experience** — registration and login screens, animated background, responsive layout, and account dashboard with a profile header and Light, Dark, and Custom themes that reset to Custom for each fresh session.
+- **Account preferences** — dark-mode switch and an account-saved preference for future optional email notices; required security and recovery emails remain enabled.
 - **Email and password accounts** — each email can register once (case-insensitive); password hashes are stored with bcrypt, and passwords are never emailed.
 - **Google OAuth sign-in** — verifies Google identity and verified email, supports account linking, and protects the authorization flow with state and nonce checks.
 - **Password recovery** — expiring, single-use email codes with attempt limits and request cooldowns.
@@ -128,6 +129,8 @@ Use a unique, strong JWT secret for each environment. Restrict MongoDB network a
 - Google authentication confirms identity; it does **not** back up application data. Back up MongoDB independently.
 
 Review the implementation and deployment configuration for your own requirements before onboarding real users. In particular, arrange database backups, monitoring, email deliverability, privacy disclosures, and incident-response procedures appropriate to your service.
+
+The Preferences panel's **Two-Factor Authentication** switch is a UI preview only; it does not change account security. Configure real email two-step verification under **Info → Password and security**. The Email Notifications preference is stored for future optional notices; this version does not send marketing or other optional notification emails.
 
 ## Migrate an existing SQLite database
 

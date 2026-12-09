@@ -127,7 +127,7 @@ async function requireAuth(req, res, next) {
     try {
         const user = await getUsers().findOne(
             { _id: new ObjectId(payload.sub) },
-            { projection: { email: 1, authVersion: 1, password: 1, twoFactorEnabled: 1 } }
+            { projection: { email: 1, authVersion: 1, password: 1, twoFactorEnabled: 1, emailNotificationsEnabled: 1 } }
         );
         if (!user || (user.authVersion || 0) !== (payload.ver || 0)) {
             clearAuthCookie(res);
@@ -171,6 +171,7 @@ app.post('/register', async (req, res) => {
             password: passwordHash,
             authVersion: 0,
             twoFactorEnabled: false,
+            emailNotificationsEnabled: true,
             resetAttempts: 0,
             createdAt: new Date()
         };
@@ -182,7 +183,8 @@ app.post('/register', async (req, res) => {
             message: 'User registered successfully!',
             email: user.email,
             twoStepEnabled: false,
-            hasPassword: true
+            hasPassword: true,
+            emailNotificationsEnabled: user.emailNotificationsEnabled
         });
     } catch (error) {
         if (error.code === 11000) return res.status(400).json({ error: 'Email Already exists' });
@@ -264,7 +266,8 @@ app.post('/login', async (req, res) => {
             message: 'Login successful!',
             email: user.email,
             twoStepEnabled: false,
-            hasPassword: true
+            hasPassword: true,
+            emailNotificationsEnabled: user.emailNotificationsEnabled !== false
         });
     } catch (error) {
         console.error('Login failed:', error);
@@ -276,8 +279,30 @@ app.get('/me', requireAuth, (req, res) => {
     return res.json({
         email: req.authenticatedEmail,
         twoStepEnabled: Boolean(req.authenticatedUser.twoFactorEnabled),
-        hasPassword: Boolean(req.authenticatedUser.password)
+        hasPassword: Boolean(req.authenticatedUser.password),
+        emailNotificationsEnabled: req.authenticatedUser.emailNotificationsEnabled !== false
     });
+});
+
+app.post('/preferences/email-notifications', requireAuth, async (req, res) => {
+    const enabled = req.body && req.body.enabled;
+    if (typeof enabled !== 'boolean') {
+        return res.status(400).json({ error: 'Email Notifications must be true or false.' });
+    }
+
+    try {
+        const result = await getUsers().updateOne(
+            { _id: req.authenticatedUser._id },
+            { $set: { emailNotificationsEnabled: enabled } }
+        );
+        if (result.matchedCount !== 1) {
+            return res.status(404).json({ error: 'The account could not be found.' });
+        }
+        return res.json({ emailNotificationsEnabled: enabled });
+    } catch (error) {
+        console.error('Could not save email notification preference:', error);
+        return res.status(500).json({ error: 'Unable to save email notification preference.' });
+    }
 });
 
 app.post('/security/two-step/request', requireAuth, async (req, res) => {
@@ -551,6 +576,7 @@ app.get('/auth/google/callback', async (req, res) => {
                     googleSub: identity.sub,
                     authVersion: 0,
                     twoFactorEnabled: false,
+                    emailNotificationsEnabled: true,
                     resetAttempts: 0,
                     createdAt: new Date()
                 };
@@ -623,7 +649,8 @@ app.post('/verify-login-code', async (req, res) => {
             message: 'Login successful!',
             email: user.email,
             twoStepEnabled: true,
-            hasPassword: true
+            hasPassword: true,
+            emailNotificationsEnabled: user.emailNotificationsEnabled !== false
         });
     } catch (error) {
         console.error('Could not verify sign-in code:', error);

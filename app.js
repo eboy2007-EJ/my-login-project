@@ -12,6 +12,10 @@ let currentAccountEmail = '';
 let loginChallengeEmail = '';
 const themeToggle = document.getElementById('theme-toggle');
 const themeOptions = document.getElementById('theme-options');
+const darkModeToggle = document.getElementById('preference-dark-mode');
+const emailNotificationsToggle = document.getElementById('preference-email-notifications');
+const twoFactorPreviewToggle = document.getElementById('preference-two-factor-preview');
+const emailNotificationsStatus = document.getElementById('email-notifications-status');
 const registerEmailInput = document.getElementById('reg-email');
 const registerEmailError = document.getElementById('register-email-error');
 
@@ -30,6 +34,7 @@ function showRegisterEmailExistsError() {
 function setTheme(theme) {
   const selectedTheme = ['light', 'dark', 'custom'].includes(theme) ? theme : 'custom';
   document.body.dataset.theme = selectedTheme;
+  darkModeToggle.checked = selectedTheme === 'dark';
   document.querySelectorAll('[data-theme-choice]').forEach((choice) => {
     choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === selectedTheme));
   });
@@ -84,7 +89,7 @@ function updateTwoStepUi(enabled, hasPassword = true) {
   document.getElementById('two-step-setup-form').classList.add('hidden');
 }
 
-function showDashboard(email, twoStepEnabled, hasPassword) {
+function showDashboard(email, twoStepEnabled, hasPassword, emailNotificationsEnabled = true) {
   hideAll();
   mainContainer.classList.add('dashboard-active');
   document.body.classList.add('dashboard-open');
@@ -97,6 +102,9 @@ function showDashboard(email, twoStepEnabled, hasPassword) {
     : 'Account';
   document.getElementById('profile-email').textContent = currentAccountEmail;
   document.getElementById('account-email-display').textContent = currentAccountEmail;
+  emailNotificationsToggle.checked = emailNotificationsEnabled !== false;
+  emailNotificationsStatus.classList.add('hidden');
+  twoFactorPreviewToggle.checked = false;
   updateTwoStepUi(Boolean(twoStepEnabled), hasPassword !== false);
   activateDashboardPanel('home-panel');
 }
@@ -147,6 +155,35 @@ document.querySelectorAll('[data-theme-choice]').forEach((button) => {
   button.addEventListener('click', () => {
     setTheme(button.dataset.themeChoice);
   });
+});
+
+darkModeToggle.addEventListener('change', () => {
+  setTheme(darkModeToggle.checked ? 'dark' : 'custom');
+});
+
+emailNotificationsToggle.addEventListener('change', async () => {
+  const enabled = emailNotificationsToggle.checked;
+  emailNotificationsToggle.disabled = true;
+  emailNotificationsStatus.textContent = 'Saving preference...';
+  emailNotificationsStatus.classList.remove('hidden');
+
+  try {
+    const response = await fetch('/preferences/email-notifications', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ enabled })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Unable to save email notification preference.');
+    emailNotificationsToggle.checked = data.emailNotificationsEnabled;
+    emailNotificationsStatus.textContent = 'Preference saved. Security and recovery emails remain enabled.';
+  } catch (error) {
+    console.error('Could not save email notification preference:', error);
+    emailNotificationsToggle.checked = !enabled;
+    emailNotificationsStatus.textContent = error.message || 'Unable to save email notification preference.';
+  } finally {
+    emailNotificationsToggle.disabled = false;
+  }
 });
 
 dashboardBox.addEventListener('click', (event) => {
@@ -386,7 +423,7 @@ document.getElementById('login-code-form').addEventListener('submit', async (eve
 
     loginChallengeEmail = '';
     codeInput.value = '';
-    showDashboard(data.email, data.twoStepEnabled, data.hasPassword);
+    showDashboard(data.email, data.twoStepEnabled, data.hasPassword, data.emailNotificationsEnabled);
   } catch (error) {
     console.error('Sign-in code verification failed:', error);
     alert(error.message || 'Failed to connect to the server.');
@@ -508,7 +545,7 @@ document.getElementById('register-form').addEventListener('submit', async (e) =>
     const data = await response.json();
     
     if (response.ok) {
-      showDashboard(data.email, data.twoStepEnabled, data.hasPassword);
+      showDashboard(data.email, data.twoStepEnabled, data.hasPassword, data.emailNotificationsEnabled);
     } else if (data.error === 'Email Already exists') {
       showRegisterEmailExistsError();
     } else {
@@ -542,7 +579,7 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
       hideAll();
       loginCodeBox.classList.remove('hidden');
     } else if (response.ok) {
-      showDashboard(data.email, data.twoStepEnabled, data.hasPassword);
+      showDashboard(data.email, data.twoStepEnabled, data.hasPassword, data.emailNotificationsEnabled);
     } else {
       alert("Error: " + data.error);
     }
@@ -559,7 +596,7 @@ async function restoreDashboardSession() {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Unable to restore your sign-in.');
 
-    showDashboard(data.email, data.twoStepEnabled, data.hasPassword);
+    showDashboard(data.email, data.twoStepEnabled, data.hasPassword, data.emailNotificationsEnabled);
   } catch (error) {
     console.error('Could not restore sign-in:', error);
   }

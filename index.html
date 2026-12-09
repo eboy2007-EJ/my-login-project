@@ -127,6 +127,7 @@
           <div class="dashboard-tabs" role="tablist" aria-label="Dashboard pages">
             <button class="dashboard-tab active" id="home-tab" type="button" role="tab" aria-selected="true" aria-controls="home-panel" data-panel="home-panel">Home</button>
             <button class="dashboard-tab" id="info-tab" type="button" role="tab" aria-selected="false" aria-controls="info-panel" data-panel="info-panel">Info</button>
+            <button class="dashboard-tab" id="preferences-tab" type="button" role="tab" aria-selected="false" aria-controls="preferences-panel" data-panel="preferences-panel">Preferences</button>
             <button class="dashboard-tab" id="about-tab" type="button" role="tab" aria-selected="false" aria-controls="about-panel" data-panel="about-panel">About</button>
             <button class="privacy-tab" id="privacy-tab" type="button" aria-pressed="false" aria-controls="privacy-panel" data-panel="privacy-panel">Privacy</button>
           </div>
@@ -197,6 +198,38 @@
             <summary>Security tips</summary>
             <p>Choose a unique password and do not share your sign-in details. Never share a password-reset code with anyone.</p>
           </details>
+        </section>
+        <section class="dashboard-panel hidden" id="preferences-panel" role="tabpanel" aria-labelledby="preferences-tab">
+          <p class="dashboard-eyebrow">PERSONALIZE YOUR EXPERIENCE</p>
+          <h2>Preferences</h2>
+          <p class="dashboard-intro">Choose how the portal looks and manage optional account preferences.</p>
+          <div class="preference-list">
+            <label class="preference-row">
+              <span class="preference-copy">
+                <strong>Dark Mode</strong>
+                <small>Switch between the dark and custom appearance.</small>
+              </span>
+              <input class="preference-switch" type="checkbox" id="preference-dark-mode" role="switch" aria-label="Dark Mode">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+            <label class="preference-row">
+              <span class="preference-copy">
+                <strong>Email Notifications</strong>
+                <small>Preference for future optional notices. Security and recovery emails remain enabled.</small>
+              </span>
+              <input class="preference-switch" type="checkbox" id="preference-email-notifications" role="switch" aria-label="Email Notifications">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+            <p class="preference-status hidden" id="email-notifications-status" role="status"></p>
+            <label class="preference-row">
+              <span class="preference-copy">
+                <strong>Two-Factor Authentication</strong>
+                <small>Preview switch only. Manage actual account security in Info → Password and security.</small>
+              </span>
+              <input class="preference-switch" type="checkbox" id="preference-two-factor-preview" role="switch" aria-label="Two-Factor Authentication preview">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
         </section>
         <section class="dashboard-panel hidden" id="about-panel" role="tabpanel" aria-labelledby="about-tab">
           <p class="dashboard-eyebrow">ABOUT THE PROJECT</p>

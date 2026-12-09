@@ -10,9 +10,47 @@ let passwordResetEmail = '';
 let passwordResetCode = '';
 let currentAccountEmail = '';
 let loginChallengeEmail = '';
+const themeToggle = document.getElementById('theme-toggle');
+const themeOptions = document.getElementById('theme-options');
+const registerEmailInput = document.getElementById('reg-email');
+const registerEmailError = document.getElementById('register-email-error');
 
-const savedTheme = window.localStorage.getItem('site-theme') || 'custom';
-document.body.dataset.theme = ['light', 'dark', 'custom'].includes(savedTheme) ? savedTheme : 'custom';
+function clearRegisterEmailError() {
+  registerEmailError.classList.add('hidden');
+  registerEmailInput.classList.remove('input-error');
+  registerEmailInput.removeAttribute('aria-invalid');
+}
+
+function showRegisterEmailExistsError() {
+  registerEmailError.classList.remove('hidden');
+  registerEmailInput.classList.add('input-error');
+  registerEmailInput.setAttribute('aria-invalid', 'true');
+}
+
+function setTheme(theme) {
+  const selectedTheme = ['light', 'dark', 'custom'].includes(theme) ? theme : 'custom';
+  document.body.dataset.theme = selectedTheme;
+  document.querySelectorAll('[data-theme-choice]').forEach((choice) => {
+    choice.setAttribute('aria-pressed', String(choice.dataset.themeChoice === selectedTheme));
+  });
+}
+
+function closeThemeOptions() {
+  themeOptions.classList.add('hidden');
+  themeToggle.setAttribute('aria-expanded', 'false');
+  themeToggle.querySelector('span').textContent = '+';
+}
+
+setTheme('custom');
+
+registerEmailInput.addEventListener('input', clearRegisterEmailError);
+document.getElementById('register-email-error-login').addEventListener('click', (event) => {
+  event.preventDefault();
+  document.getElementById('login-email').value = registerEmailInput.value.trim();
+  clearRegisterEmailError();
+  hideAll();
+  loginBox.classList.remove('hidden');
+});
 
 if (window.location.href.endsWith('/?') || window.location.href.endsWith('?')) {
   const cleanPath = window.location.pathname === '/' ? '' : window.location.pathname.replace(/\/+$/, '');
@@ -51,8 +89,14 @@ function showDashboard(email, twoStepEnabled, hasPassword) {
   mainContainer.classList.add('dashboard-active');
   document.body.classList.add('dashboard-open');
   dashboardBox.classList.remove('hidden');
-  currentAccountEmail = email;
-  document.getElementById('account-email-display').textContent = email;
+  currentAccountEmail = typeof email === 'string' ? email.trim() : '';
+  const emailName = currentAccountEmail.split('@')[0].replace(/[._-]+/g, ' ').trim();
+  document.getElementById('profile-avatar').textContent = currentAccountEmail.charAt(0).toUpperCase() || '?';
+  document.getElementById('profile-name').textContent = emailName
+    ? emailName.charAt(0).toUpperCase() + emailName.slice(1)
+    : 'Account';
+  document.getElementById('profile-email').textContent = currentAccountEmail;
+  document.getElementById('account-email-display').textContent = currentAccountEmail;
   updateTwoStepUi(Boolean(twoStepEnabled), hasPassword !== false);
   activateDashboardPanel('home-panel');
 }
@@ -71,6 +115,7 @@ function activateDashboardPanel(panelId) {
   const menuToggle = document.getElementById('dashboard-menu-toggle');
   menuToggle.setAttribute('aria-expanded', 'false');
   menuToggle.setAttribute('aria-label', 'Open navigation menu');
+  closeThemeOptions();
 }
 
 document.getElementById('dashboard-menu-toggle').addEventListener('click', (event) => {
@@ -80,6 +125,14 @@ document.getElementById('dashboard-menu-toggle').addEventListener('click', (even
   button.setAttribute('aria-expanded', String(!isExpanded));
   button.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
   menu.classList.toggle('hidden', isExpanded);
+  if (isExpanded) closeThemeOptions();
+});
+
+themeToggle.addEventListener('click', () => {
+  const isExpanded = themeToggle.getAttribute('aria-expanded') === 'true';
+  themeToggle.setAttribute('aria-expanded', String(!isExpanded));
+  themeToggle.querySelector('span').textContent = isExpanded ? '+' : '-';
+  themeOptions.classList.toggle('hidden', isExpanded);
 });
 
 document.addEventListener('keydown', (event) => {
@@ -92,17 +145,8 @@ document.addEventListener('keydown', (event) => {
 
 document.querySelectorAll('[data-theme-choice]').forEach((button) => {
   button.addEventListener('click', () => {
-    const theme = button.dataset.themeChoice;
-    document.body.dataset.theme = theme;
-    window.localStorage.setItem('site-theme', theme);
-    document.querySelectorAll('[data-theme-choice]').forEach((choice) => {
-      choice.setAttribute('aria-pressed', String(choice === button));
-    });
+    setTheme(button.dataset.themeChoice);
   });
-});
-
-document.querySelectorAll('[data-theme-choice]').forEach((button) => {
-  button.setAttribute('aria-pressed', String(button.dataset.themeChoice === document.body.dataset.theme));
 });
 
 dashboardBox.addEventListener('click', (event) => {
@@ -162,6 +206,8 @@ document.getElementById('logout-btn').addEventListener('click', async (event) =>
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Unable to sign out.');
 
+    setTheme('custom');
+    closeThemeOptions();
     hideAll();
     loginBox.classList.remove('hidden');
   } catch (error) {
@@ -176,6 +222,8 @@ async function signOutForDashboardAction() {
   const response = await fetch('/logout', { method: 'POST' });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || 'Unable to sign out.');
+  setTheme('custom');
+  closeThemeOptions();
 }
 
 function showForgotPassword() {
@@ -446,6 +494,7 @@ if (authNotice) {
 // Handle Registration
 document.getElementById('register-form').addEventListener('submit', async (e) => {
   e.preventDefault();
+  clearRegisterEmailError();
   const email = document.getElementById('reg-email').value;
   const password = document.getElementById('reg-password').value;
 
@@ -460,6 +509,8 @@ document.getElementById('register-form').addEventListener('submit', async (e) =>
     
     if (response.ok) {
       showDashboard(data.email, data.twoStepEnabled, data.hasPassword);
+    } else if (data.error === 'Email Already exists') {
+      showRegisterEmailExistsError();
     } else {
       alert("Error: " + data.error);
     }

@@ -35,7 +35,11 @@
     <div class="form-box" id="register-box">
       <h2>Create an Account</h2>
       <form id="register-form">
-        <input type="email" id="reg-email" placeholder="Email" required>
+        <input type="email" id="reg-email" placeholder="Email" required aria-describedby="register-email-error">
+        <div class="field-error hidden" id="register-email-error" role="alert">
+          <span class="field-error-icon" aria-hidden="true">!</span>
+          <span>Email Already exists. <a href="#" id="register-email-error-login">Please login</a></span>
+        </div>
         <input type="password" id="reg-password" placeholder="Password (at least 8 characters)" required minlength="8">
         
         <!-- CHECKBOX FOR REGISTRATION -->
@@ -126,15 +130,26 @@
             <button class="dashboard-tab" id="about-tab" type="button" role="tab" aria-selected="false" aria-controls="about-panel" data-panel="about-panel">About</button>
             <button class="privacy-tab" id="privacy-tab" type="button" aria-pressed="false" aria-controls="privacy-panel" data-panel="privacy-panel">Privacy</button>
           </div>
-          <div class="theme-controls" role="group" aria-label="Color theme">
-            <span>Theme</span>
-            <button type="button" class="theme-button" data-theme-choice="light">Light</button>
-            <button type="button" class="theme-button" data-theme-choice="dark">Dark</button>
-            <button type="button" class="theme-button" data-theme-choice="custom">Custom</button>
+          <div class="theme-controls">
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-expanded="false" aria-controls="theme-options">
+              Theme <span aria-hidden="true">+</span>
+            </button>
+            <div class="theme-options hidden" id="theme-options" role="group" aria-label="Color theme">
+              <button type="button" class="theme-button" data-theme-choice="light">Light</button>
+              <button type="button" class="theme-button" data-theme-choice="dark">Dark</button>
+              <button type="button" class="theme-button" data-theme-choice="custom">Custom</button>
+            </div>
           </div>
         </div>
       </nav>
       <div class="dashboard-content">
+        <header class="dashboard-profile" aria-label="Signed-in profile">
+          <div class="profile-avatar" id="profile-avatar" aria-hidden="true">?</div>
+          <div class="profile-identity">
+            <h2 class="profile-name" id="profile-name">Account</h2>
+            <p class="profile-email" id="profile-email"></p>
+          </div>
+        </header>
         <section class="dashboard-panel" id="home-panel" role="tabpanel" aria-labelledby="home-tab">
           <div class="dashboard-grid">
             <article class="dashboard-card">

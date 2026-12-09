@@ -109,6 +109,49 @@ input {
 input::placeholder { color: #a0aec0; }
 input:focus { outline: none; border-color: #e91e63; box-shadow: 0 0 10px rgba(233, 30, 99, 0.5); }
 
+input.input-error,
+input.input-error:focus {
+  border-color: #e5394f;
+  box-shadow: 0 0 0 1px #e5394f;
+}
+
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: -8px 0 12px;
+  color: #ff5265;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.field-error-icon {
+  display: inline-flex;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field-error a {
+  color: #4facfe;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+
+.field-error a:hover {
+  color: #83caff;
+}
+
 /* Buttons */
 button {
   width: 100%;
@@ -192,6 +235,51 @@ a:hover { text-decoration: underline; color: #e91e63; }
   overflow-y: auto;
   padding-right: 10px;
   margin-bottom: 15px;
+}
+
+.dashboard-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(79, 172, 254, 0.3);
+  border-radius: 12px;
+  background: rgba(8, 19, 46, 0.72);
+}
+
+.profile-avatar {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #007bff, #9b59b6);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.profile-identity {
+  min-width: 0;
+}
+
+.profile-name {
+  margin: 0 0 3px !important;
+  color: #fff;
+  font-size: 18px !important;
+  text-align: left !important;
+}
+
+.profile-email {
+  margin: 0 !important;
+  color: #c6d3e8 !important;
+  font-family: Arial, sans-serif;
+  font-size: 13px !important;
+  overflow-wrap: anywhere;
+  text-align: left !important;
 }
 
 .dashboard-panel h2 {
@@ -492,19 +580,34 @@ body.dashboard-open {
 }
 
 .theme-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  display: block;
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid #4a5b8c;
 }
 
-.theme-controls > span {
-  margin-right: 4px;
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 0;
+  background: transparent;
   color: #ccc;
-  font-size: 13px;
+  text-align: left;
+}
+
+.theme-toggle:hover {
+  background: transparent;
+  text-decoration: underline;
+  transform: none;
+}
+
+.theme-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .theme-button {
@@ -594,7 +697,7 @@ body[data-theme="light"] .form-box h2,
 body[data-theme="light"] .form-box p,
 body[data-theme="light"] .dashboard-panel p,
 body[data-theme="light"] .dashboard-list,
-body[data-theme="light"] .theme-controls > span,
+body[data-theme="light"] .theme-toggle,
 body[data-theme="light"] #two-step-disable-form label {
   color: #202636;
 }
@@ -616,6 +719,18 @@ body[data-theme="light"] .dashboard-menu {
   color: #202636;
 }
 
+body[data-theme="light"] .dashboard-profile {
+  background: #eef4fc;
+}
+
+body[data-theme="light"] .profile-name {
+  color: #161b26;
+}
+
+body[data-theme="light"] .profile-email {
+  color: #4b5668 !important;
+}
+
 body[data-theme="light"] .dashboard-welcome {
   background: #e5efff;
 }
@@ -631,7 +746,7 @@ body[data-theme="light"] .dashboard-feature:hover {
   color: #202636;
 }
 
-body[data-theme="light"] .theme-controls > span,
+body[data-theme="light"] .theme-toggle,
 body[data-theme="light"] #two-step-disable-form label {
   color: #202636;
 }
@@ -669,7 +784,7 @@ body[data-theme="dark"] .dashboard-card {
 
 body[data-theme="dark"] .dashboard-panel p,
 body[data-theme="dark"] .dashboard-list,
-body[data-theme="dark"] .theme-controls > span,
+body[data-theme="dark"] .theme-toggle,
 body[data-theme="dark"] #two-step-disable-form label {
   color: #f4f6fb;
 }

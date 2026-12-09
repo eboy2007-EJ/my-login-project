@@ -185,7 +185,7 @@ app.post('/register', async (req, res) => {
             hasPassword: true
         });
     } catch (error) {
-        if (error.code === 11000) return res.status(400).json({ error: 'Email already exists!' });
+        if (error.code === 11000) return res.status(400).json({ error: 'Email Already exists' });
         console.error('Registration failed:', error);
         return res.status(500).json({ error: 'Server error.' });
     }

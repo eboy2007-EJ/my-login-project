@@ -267,13 +267,12 @@
           </details>
         </section>
         <section class="dashboard-panel hidden" id="preferences-panel" role="tabpanel" aria-labelledby="preferences-tab">
-          <p class="dashboard-eyebrow">PERSONALIZE YOUR EXPERIENCE</p>
-          <h2>Preferences</h2>
+          <h2 class="preferences-title">Personalize your experience</h2>
           <p class="dashboard-intro">Choose how the portal looks and manage optional account preferences.</p>
           <div class="preference-list">
             <label class="preference-row">
               <span class="preference-copy">
-                <strong>Dark Mode</strong>
+                <strong><span class="preference-icon" aria-hidden="true">🌙</span>Dark Mode</strong>
                 <small>Switch between the dark and custom appearance.</small>
               </span>
               <input class="preference-switch" type="checkbox" id="preference-dark-mode" role="switch" aria-label="Dark Mode">
@@ -281,7 +280,7 @@
             </label>
             <label class="preference-row">
               <span class="preference-copy">
-                <strong>Email Notifications</strong>
+                <strong><span class="preference-icon" aria-hidden="true">✉️</span>Email Notifications</strong>
                 <small>Preference for future optional notices. Security and recovery emails remain enabled.</small>
               </span>
               <input class="preference-switch" type="checkbox" id="preference-email-notifications" role="switch" aria-label="Email Notifications">
@@ -290,13 +289,20 @@
             <p class="preference-status hidden" id="email-notifications-status" role="status"></p>
             <label class="preference-row">
               <span class="preference-copy">
-                <strong>Two-Factor Authentication</strong>
+                <strong><span class="preference-icon" aria-hidden="true">🛡️</span>Two-Factor Authentication</strong>
                 <small>Preview switch only. Manage actual account security in Info → Password and security.</small>
               </span>
               <input class="preference-switch" type="checkbox" id="preference-two-factor-preview" role="switch" aria-label="Two-Factor Authentication preview">
               <span class="switch-track" aria-hidden="true"></span>
             </label>
           </div>
+          <aside class="preferences-help-card">
+            <div>
+              <h3>Need Help?</h3>
+              <p>Find setup steps and answers in the project documentation.</p>
+            </div>
+            <a class="preferences-doc-link" href="./README.md" target="_blank" rel="noopener noreferrer">Read Documentation</a>
+          </aside>
         </section>
         <section class="dashboard-panel hidden" id="about-panel" role="tabpanel" aria-labelledby="about-tab">
           <p class="dashboard-eyebrow">ABOUT THE PROJECT</p>
@@ -365,6 +371,7 @@
     </div>
 
   </div> <!-- End of container -->
+  <div id="toast-notification" class="toast-notification hidden" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="app.js"></script>
 </body>
 </html>

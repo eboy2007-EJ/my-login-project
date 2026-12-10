@@ -20,8 +20,24 @@ const darkModeToggle = document.getElementById('preference-dark-mode');
 const emailNotificationsToggle = document.getElementById('preference-email-notifications');
 const twoFactorPreviewToggle = document.getElementById('preference-two-factor-preview');
 const emailNotificationsStatus = document.getElementById('email-notifications-status');
+const toastNotification = document.getElementById('toast-notification');
 const registerEmailInput = document.getElementById('reg-email');
 const registerEmailError = document.getElementById('register-email-error');
+let toastTimer;
+let toastDismissTimer;
+
+function showToast(message) {
+  window.clearTimeout(toastTimer);
+  window.clearTimeout(toastDismissTimer);
+  toastNotification.textContent = message;
+  toastNotification.classList.remove('hidden');
+  window.requestAnimationFrame(() => toastNotification.classList.add('is-visible'));
+
+  toastTimer = window.setTimeout(() => {
+    toastNotification.classList.remove('is-visible');
+    toastDismissTimer = window.setTimeout(() => toastNotification.classList.add('hidden'), 200);
+  }, 3000);
+}
 
 function clearRegisterEmailError() {
   registerEmailError.classList.add('hidden');
@@ -176,6 +192,11 @@ document.querySelectorAll('[data-theme-choice]').forEach((button) => {
 
 darkModeToggle.addEventListener('change', () => {
   setTheme(darkModeToggle.checked ? 'dark' : 'custom');
+  showToast('Preferences saved successfully!');
+});
+
+twoFactorPreviewToggle.addEventListener('change', () => {
+  showToast('Preferences saved successfully!');
 });
 
 emailNotificationsToggle.addEventListener('change', async () => {
@@ -194,6 +215,7 @@ emailNotificationsToggle.addEventListener('change', async () => {
     if (!response.ok) throw new Error(data.error || 'Unable to save email notification preference.');
     emailNotificationsToggle.checked = data.emailNotificationsEnabled;
     emailNotificationsStatus.textContent = 'Preference saved. Security and recovery emails remain enabled.';
+    showToast('Preferences saved successfully!');
   } catch (error) {
     console.error('Could not save email notification preference:', error);
     emailNotificationsToggle.checked = !enabled;

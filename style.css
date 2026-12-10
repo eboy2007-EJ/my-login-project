@@ -1017,9 +1017,22 @@ a:hover { text-decoration: underline; color: #e91e63; }
   color: #fff !important;
 }
 
+#privacy-panel > h2 {
+  margin-bottom: 8px;
+  font-size: 20px;
+  text-align: left;
+}
+
 #privacy-panel p {
   color: #cbd5e1;
   line-height: 1.65;
+  text-align: left;
+}
+
+#privacy-panel .privacy-updated {
+  margin: -8px 0 16px;
+  color: #9eacc2;
+  font-size: 12px;
 }
 
 #privacy-panel .privacy-item {
@@ -1073,6 +1086,90 @@ a:hover { text-decoration: underline; color: #e91e63; }
   padding-bottom: 16px;
 }
 
+#privacy-panel .privacy-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+#privacy-panel .privacy-action-card {
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+#privacy-panel .privacy-action-card h3 {
+  margin: 0 0 8px;
+  color: #f4f6fb;
+  font-size: 16px;
+}
+
+#privacy-panel .privacy-action-card p {
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+
+#privacy-panel .privacy-action-button {
+  width: auto;
+  padding: 10px 14px;
+  border: 1px solid rgba(79, 172, 254, 0.35);
+  border-radius: 8px;
+  background: rgba(79, 172, 254, 0.16);
+  color: #eaf5ff;
+  font-size: 13px;
+}
+
+#privacy-panel .privacy-action-button:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#privacy-panel .privacy-action-card .privacy-action-status {
+  margin: 10px 0 0;
+  color: #9eacc2;
+  font-size: 11px;
+}
+
+#privacy-panel .privacy-legal-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#privacy-panel .privacy-legal-links a {
+  color: #9bd8ff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#privacy-panel .privacy-legal-links a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+#privacy-panel .danger-zone {
+  border-color: rgba(248, 113, 113, 0.36);
+  background: rgba(127, 29, 29, 0.12);
+}
+
+#privacy-panel .danger-zone h3 {
+  color: #fda4af;
+}
+
+#privacy-panel .danger-zone .privacy-action-button {
+  border-color: rgba(248, 113, 113, 0.42);
+  background: rgba(185, 28, 28, 0.72);
+  color: #fff;
+}
+
 .privacy-icon {
   flex: 0 0 auto;
   font-size: 17px;
@@ -1092,6 +1189,7 @@ a:hover { text-decoration: underline; color: #e91e63; }
   }
   .dashboard-nav { align-items: flex-start; }
   .dashboard-grid { grid-template-columns: 1fr; }
+  #privacy-panel .privacy-actions-grid { grid-template-columns: 1fr; }
   .home-stats,
   .home-quick-actions { grid-template-columns: 1fr; }
   .system-info-grid { grid-template-columns: 1fr; }
@@ -1557,6 +1655,40 @@ body[data-theme="light"] .preferences-help-card {
 
 body[data-theme="light"] .preferences-help-card p {
   color: #4b5668;
+}
+
+body[data-theme="light"] #privacy-panel .privacy-action-card {
+  border-color: #d7e1ef;
+  background: #eef4fc;
+}
+
+body[data-theme="light"] #privacy-panel .privacy-action-card h3 {
+  color: #202636;
+}
+
+body[data-theme="light"] #privacy-panel .privacy-action-card p {
+  color: #4b5668;
+}
+
+body[data-theme="light"] #privacy-panel .danger-zone {
+  border-color: rgba(220, 53, 69, 0.35);
+  background: rgba(220, 53, 69, 0.06);
+}
+
+body[data-theme="light"] #privacy-panel .danger-zone h3 {
+  color: #b42336;
+}
+
+body[data-theme="light"] #privacy-panel .privacy-legal-links {
+  border-top-color: #d7e1ef;
+}
+
+body[data-theme="light"] #privacy-panel .privacy-legal-links a {
+  color: #1769aa;
+}
+
+body[data-theme="light"] #privacy-panel .privacy-legal-links a:hover {
+  color: #104c7e;
 }
 
 body[data-theme="light"] .preference-copy small,

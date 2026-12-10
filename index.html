@@ -361,6 +361,7 @@
         <section class="dashboard-panel hidden" id="privacy-panel" role="tabpanel" aria-labelledby="privacy-tab">
           <p class="dashboard-eyebrow">YOUR DATA</p>
           <h2>Privacy &amp; responsible use</h2>
+          <p class="privacy-updated">Last Updated: December 2026</p>
           <p class="dashboard-intro">This project uses account information to provide sign-in and password-recovery features.</p>
           <details class="account-settings privacy-item">
             <summary><span class="privacy-icon" aria-hidden="true">💾</span>Information stored</summary>
@@ -376,6 +377,25 @@
           </details>
           <h3>Responsible use</h3>
           <p>Use only accounts you are authorized to access, keep your password private, and do not share password-reset codes. This project is a demonstration and may not meet every production or legal requirement.</p>
+          <div class="privacy-actions-grid">
+            <article class="privacy-action-card">
+              <h3>Data Export</h3>
+              <p>Download a copy of your account data.</p>
+              <button class="privacy-action-button" type="button" disabled title="Data export is not available yet">Request Data Archive</button>
+              <p class="privacy-action-status">Data export is not available yet.</p>
+            </article>
+            <article class="privacy-action-card danger-zone">
+              <h3>Danger Zone</h3>
+              <p>Permanently delete your account and its associated data.</p>
+              <button class="privacy-action-button" type="button" disabled title="Account deletion is not available yet">Delete Account</button>
+              <p class="privacy-action-status">Account deletion is not available yet.</p>
+            </article>
+          </div>
+          <nav class="privacy-legal-links" aria-label="Legal links">
+            <a href="#" data-legal-placeholder>Terms of Service</a>
+            <a href="#" data-legal-placeholder>Cookie Policy</a>
+            <a href="#" data-legal-placeholder>Contact DPO</a>
+          </nav>
         </section>
       </div>
     </div>

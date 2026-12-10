@@ -39,6 +39,13 @@ function showToast(message) {
   }, 3000);
 }
 
+document.querySelectorAll('[data-legal-placeholder]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    showToast('Link placeholder: Connect your own legal pages.');
+  });
+});
+
 function clearRegisterEmailError() {
   registerEmailError.classList.add('hidden');
   registerEmailInput.classList.remove('input-error');

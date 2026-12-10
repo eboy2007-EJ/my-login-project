@@ -363,9 +363,60 @@ document.getElementById('forgot-form').addEventListener('submit', async (e) => {
   }
 });
 
-document.getElementById('confirm-code-form').addEventListener('submit', async (e) => {
+const confirmCodeForm = document.getElementById('confirm-code-form');
+const confirmCodeInputs = Array.from(confirmCodeForm.querySelectorAll('.otp-box'));
+const confirmCodeInput = document.getElementById('confirm-code');
+
+const syncConfirmCode = () => {
+  confirmCodeInput.value = confirmCodeInputs.map((input) => input.value).join('');
+};
+
+confirmCodeInputs.forEach((input, index) => {
+  input.addEventListener('input', () => {
+    input.value = input.value.replace(/\D/g, '').slice(-1);
+    syncConfirmCode();
+
+    if (input.value && index < confirmCodeInputs.length - 1) {
+      confirmCodeInputs[index + 1].focus();
+    }
+
+    if (/^\d{6}$/.test(confirmCodeInput.value)) {
+      confirmCodeForm.requestSubmit();
+    }
+  });
+
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Backspace' && !input.value && index > 0) {
+      confirmCodeInputs[index - 1].focus();
+    }
+  });
+
+  input.addEventListener('paste', (event) => {
+    event.preventDefault();
+    const digits = (event.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+
+    confirmCodeInputs.forEach((box, boxIndex) => {
+      box.value = digits[boxIndex] || '';
+    });
+    syncConfirmCode();
+
+    if (/^\d{6}$/.test(confirmCodeInput.value)) {
+      confirmCodeInputs[confirmCodeInputs.length - 1].focus();
+      confirmCodeForm.requestSubmit();
+    } else {
+      confirmCodeInputs[Math.min(digits.length, confirmCodeInputs.length - 1)].focus();
+    }
+  });
+});
+
+confirmCodeForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const code = document.getElementById('confirm-code').value.trim();
+  if (!/^\d{6}$/.test(code)) {
+    document.getElementById('otp-1').focus();
+    alert('Enter all 6 digits.');
+    return;
+  }
   const submitButton = document.getElementById('confirm-code-button');
   submitButton.disabled = true;
 
@@ -411,6 +462,9 @@ document.getElementById('reset-form').addEventListener('submit', async (e) => {
     document.getElementById('login-email').value = passwordResetEmail;
     document.getElementById('login-password').value = '';
     document.getElementById('confirm-code').value = '';
+    confirmCodeInputs.forEach((input) => {
+      input.value = '';
+    });
     document.getElementById('new-password').value = '';
     passwordResetEmail = '';
     passwordResetCode = '';

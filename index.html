@@ -100,7 +100,15 @@
       <h2>Confirm Code</h2>
       <p id="confirm-code-status" style="margin-bottom: 15px; font-size: 14px;">Enter the 6-digit code sent to your email.</p>
       <form id="confirm-code-form">
-        <input type="text" id="confirm-code" placeholder="6-digit code" required maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autocomplete="one-time-code">
+        <div class="otp-container" aria-label="6-digit confirmation code">
+          <input type="text" class="otp-box" id="otp-1" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" aria-label="Digit 1">
+          <input type="text" class="otp-box" id="otp-2" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 2">
+          <input type="text" class="otp-box" id="otp-3" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 3">
+          <input type="text" class="otp-box" id="otp-4" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 4">
+          <input type="text" class="otp-box" id="otp-5" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 5">
+          <input type="text" class="otp-box" id="otp-6" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 6">
+        </div>
+        <input type="hidden" id="confirm-code" name="confirm-code">
         <button type="submit" id="confirm-code-button">Confirm Code</button>
       </form>
       <p style="margin-top: 10px;"><a href="#" id="back-to-login-from-confirm">Back to Login</a></p>

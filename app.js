@@ -331,6 +331,7 @@ document.getElementById('forgot-form').addEventListener('submit', async (e) => {
   const revealConfirmation = () => {
     hideAll();
     confirmCodeBox.classList.remove('hidden');
+      clearConfirmCodeError();
   };
   passwordResetEmail = email;
   passwordResetCode = '';
@@ -366,6 +367,19 @@ document.getElementById('forgot-form').addEventListener('submit', async (e) => {
 const confirmCodeForm = document.getElementById('confirm-code-form');
 const confirmCodeInputs = Array.from(confirmCodeForm.querySelectorAll('.otp-box'));
 const confirmCodeInput = document.getElementById('confirm-code');
+const confirmCodeError = document.getElementById('confirm-code-error');
+const confirmCodeErrorText = document.getElementById('confirm-code-error-text');
+
+const showConfirmCodeError = (message) => {
+  confirmCodeErrorText.textContent = message;
+  confirmCodeError.classList.remove('hidden');
+  confirmCodeInputs.forEach((input) => input.classList.add('input-error'));
+};
+
+const clearConfirmCodeError = () => {
+  confirmCodeError.classList.add('hidden');
+  confirmCodeInputs.forEach((input) => input.classList.remove('input-error'));
+};
 
 const syncConfirmCode = () => {
   confirmCodeInput.value = confirmCodeInputs.map((input) => input.value).join('');
@@ -375,6 +389,7 @@ confirmCodeInputs.forEach((input, index) => {
   input.addEventListener('input', () => {
     input.value = input.value.replace(/\D/g, '').slice(-1);
     syncConfirmCode();
+    clearConfirmCodeError();
 
     if (input.value && index < confirmCodeInputs.length - 1) {
       confirmCodeInputs[index + 1].focus();
@@ -413,10 +428,11 @@ confirmCodeForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const code = document.getElementById('confirm-code').value.trim();
   if (!/^\d{6}$/.test(code)) {
+    showConfirmCodeError('Enter all 6 digits.');
     document.getElementById('otp-1').focus();
-    alert('Enter all 6 digits.');
     return;
   }
+  clearConfirmCodeError();
   const submitButton = document.getElementById('confirm-code-button');
   submitButton.disabled = true;
 
@@ -436,7 +452,7 @@ confirmCodeForm.addEventListener('submit', async (e) => {
     resetBox.classList.remove('hidden');
   } catch (error) {
     console.error('Reset code verification failed:', error);
-    alert(error.message || 'Failed to connect to the server.');
+    showConfirmCodeError(error.message || 'Failed to connect to the server.');
   } finally {
     submitButton.disabled = false;
   }

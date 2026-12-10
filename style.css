@@ -1491,6 +1491,19 @@ body[data-theme="dark"] .show-password-container label {
   outline: none;
 }
 
+.otp-error {
+  width: 100%;
+  margin: -8px 0 16px;
+  padding: 0;
+  font-size: 13px;
+}
+
+.otp-box.input-error,
+.otp-box.input-error:focus {
+  border-color: #e5394f;
+  box-shadow: 0 0 0 1px #e5394f;
+}
+
 body[data-theme="dark"] .otp-box {
   border-color: #3a4355;
   background: #151a27;

@@ -108,6 +108,10 @@
           <input type="text" class="otp-box" id="otp-5" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 5">
           <input type="text" class="otp-box" id="otp-6" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 6">
         </div>
+        <div class="field-error otp-error hidden" id="confirm-code-error" role="alert">
+          <span class="field-error-icon" aria-hidden="true">!</span>
+          <span id="confirm-code-error-text">Code incorrect.</span>
+        </div>
         <input type="hidden" id="confirm-code" name="confirm-code">
         <button type="submit" id="confirm-code-button">Confirm Code</button>
       </form>

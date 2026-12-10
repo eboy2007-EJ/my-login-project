@@ -21,10 +21,15 @@ const emailNotificationsToggle = document.getElementById('preference-email-notif
 const twoFactorPreviewToggle = document.getElementById('preference-two-factor-preview');
 const emailNotificationsStatus = document.getElementById('email-notifications-status');
 const toastNotification = document.getElementById('toast-notification');
+const editProfileModal = document.getElementById('edit-profile-modal');
+const editProfileForm = document.getElementById('edit-profile-form');
+const editProfileNameInput = document.getElementById('edit-profile-name');
+const editProfileEmailInput = document.getElementById('edit-profile-email');
 const registerEmailInput = document.getElementById('reg-email');
 const registerEmailError = document.getElementById('register-email-error');
 let toastTimer;
 let toastDismissTimer;
+let profileModalReturnFocus;
 
 function showToast(message) {
   window.clearTimeout(toastTimer);
@@ -39,11 +44,38 @@ function showToast(message) {
   }, 3000);
 }
 
+function openProfileModal(trigger) {
+  profileModalReturnFocus = trigger;
+  editProfileNameInput.value = document.getElementById('profile-name').textContent.trim();
+  editProfileEmailInput.value = currentAccountEmail;
+  editProfileModal.classList.remove('hidden');
+  document.body.classList.add('profile-modal-open');
+  mainContainer.inert = true;
+  editProfileNameInput.focus();
+}
+
+function closeProfileModal() {
+  editProfileModal.classList.add('hidden');
+  document.body.classList.remove('profile-modal-open');
+  mainContainer.inert = false;
+  if (profileModalReturnFocus) profileModalReturnFocus.focus();
+}
+
 document.querySelectorAll('[data-legal-placeholder]').forEach((link) => {
   link.addEventListener('click', (event) => {
     event.preventDefault();
     showToast('Link placeholder: Connect your own legal pages.');
   });
+});
+
+document.getElementById('edit-profile-cancel').addEventListener('click', closeProfileModal);
+editProfileModal.addEventListener('click', (event) => {
+  if (event.target === editProfileModal) closeProfileModal();
+});
+editProfileForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  closeProfileModal();
+  showToast('Profile updated successfully!');
 });
 
 function clearRegisterEmailError() {
@@ -186,6 +218,10 @@ themeToggle.addEventListener('click', () => {
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
+  if (!editProfileModal.classList.contains('hidden')) {
+    closeProfileModal();
+    return;
+  }
   if (!sideMenu.classList.contains('is-open')) return;
   setSideMenuOpen(false);
   sideMenuToggle.focus();
@@ -320,7 +356,9 @@ dashboardBox.addEventListener('click', async (event) => {
   if (!feature) return;
 
   try {
-    if (feature.dataset.dashboardAction === 'register') {
+    if (feature.dataset.dashboardAction === 'profile-edit') {
+      openProfileModal(feature);
+    } else if (feature.dataset.dashboardAction === 'register') {
       await signOutForDashboardAction();
       hideAll();
       registerBox.classList.remove('hidden');

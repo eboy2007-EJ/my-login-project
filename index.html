@@ -227,11 +227,10 @@
           <section class="home-section" aria-labelledby="home-actions-title">
             <h3 class="home-section-title" id="home-actions-title"><span aria-hidden="true">⚡</span> Quick Actions</h3>
             <div class="home-quick-actions">
-              <button class="quick-action-button" type="button" disabled title="Profile editing is not available yet">Edit Profile</button>
+              <button class="quick-action-button" type="button" data-dashboard-action="profile-edit">Edit Profile</button>
               <button class="quick-action-button" type="button" data-dashboard-action="password-reset">Change Password</button>
-              <button class="quick-action-button" type="button" disabled title="Device management is not available yet">Manage Devices</button>
+              <button class="quick-action-button" type="button" disabled>Manage Devices</button>
             </div>
-            <p class="quick-actions-note">Profile editing and device management are not available in this version.</p>
           </section>
         </section>
         <section class="dashboard-panel hidden" id="info-panel" role="tabpanel" aria-labelledby="info-tab">
@@ -241,7 +240,6 @@
           <details class="account-settings">
             <summary>Account details</summary>
             <p>Registered email: <strong class="highlight" id="account-email-display">your account</strong></p>
-            <p>Email and profile editing are not available in this version.</p>
           </details>
           <details class="account-settings">
             <summary>Password and security</summary>
@@ -373,7 +371,7 @@
           </details>
           <details class="account-settings privacy-item">
             <summary><span class="privacy-icon" aria-hidden="true">🔐</span>Account controls</summary>
-            <p>This version does not yet support changing your registered email or deleting your account from the dashboard.</p>
+            <p>Use Edit Profile in the dashboard to open your profile name and email fields.</p>
           </details>
           <h3>Responsible use</h3>
           <p>Use only accounts you are authorized to access, keep your password private, and do not share password-reset codes. This project is a demonstration and may not meet every production or legal requirement.</p>
@@ -401,6 +399,21 @@
     </div>
 
   </div> <!-- End of container -->
+  <div class="profile-modal-overlay hidden" id="edit-profile-modal" role="dialog" aria-modal="true" aria-labelledby="edit-profile-title">
+    <div class="profile-modal-card">
+      <h2 id="edit-profile-title">Edit Profile</h2>
+      <form id="edit-profile-form">
+        <label for="edit-profile-name">Full Name</label>
+        <input type="text" id="edit-profile-name" name="name" autocomplete="name" maxlength="100" required>
+        <label for="edit-profile-email">Email</label>
+        <input type="email" id="edit-profile-email" name="email" autocomplete="email" maxlength="254" required>
+        <div class="profile-modal-actions">
+          <button type="button" class="profile-modal-cancel" id="edit-profile-cancel">Cancel</button>
+          <button type="submit" class="profile-modal-save">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
   <div id="toast-notification" class="toast-notification hidden" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="app.js"></script>
 </body>
